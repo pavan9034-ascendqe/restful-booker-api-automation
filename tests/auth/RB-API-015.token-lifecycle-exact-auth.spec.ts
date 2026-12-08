@@ -113,12 +113,12 @@ test.describe('RB-API-015 Token lifecycle and exact authentication', () => {
         .bodyEquals(currentTia);
     });
 
-    await test.step('A trailing newline makes the otherwise valid Basic header invalid', async () => {
+    await test.step('An extra space makes the otherwise valid Basic header invalid', async () => {
       const exactBasicValue = Auth.basicValue(env.adminUsername, env.adminPassword);
-      const trailingNewline = Auth.raw('Basic header with trailing newline', {
-        Authorization: `${exactBasicValue}\n`,
+      const nonExactBasic = Auth.raw('Basic header with extra space', {
+        Authorization: exactBasicValue.replace('Basic ', 'Basic  '),
       });
-      verify(await api.bookings.partialUpdate(tiaId, { totalprice: 1 }, trailingNewline))
+      verify(await api.bookings.partialUpdate(tiaId, { totalprice: 1 }, nonExactBasic))
         .isError(HTTP.FORBIDDEN);
     });
 
