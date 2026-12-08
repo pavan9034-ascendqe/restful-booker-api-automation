@@ -17,4 +17,5 @@ export const DEFECT = {
   CREATE_500: 'RB-DEF-12 POST /booking answers 500 (not 400) for a missing required field',
   NO_DATE_ORDER: 'RB-DEF-13 a checkout date before the checkin date is accepted',
   ID_PARSEINT: 'RB-DEF-14 ids are read with parseInt: /booking/12.9 and /booking/12abc return booking 12',
+  FORMURLENCODED_RESPONSE: 'RB-DEF-15 Accept: application/x-www-form-urlencoded answers 200 with "formurlencoded is not a function" instead of a urlencoded response',
 } as const;
