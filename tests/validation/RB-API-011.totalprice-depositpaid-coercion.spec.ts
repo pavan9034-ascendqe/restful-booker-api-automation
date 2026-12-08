@@ -22,7 +22,7 @@ test.describe('RB-API-011 totalprice and depositpaid conversion rules', () => {
       .withDates('2032-03-01', '2032-03-03');
 
     const createPrice = async (value: unknown, expected: number | null) => {
-      const res = await bookings.createRaw(base('P').set('totalprice', value).buildPayload());
+      const res = await bookings.createRaw(base('P').set('depositpaid', true).set('totalprice', value).buildPayload());
       verify(res).hasStatus(HTTP.OK).isJson();
       expect(res.body.booking.totalprice).toBe(expected);
       expect(res.body.booking.depositpaid).toBe(true);
