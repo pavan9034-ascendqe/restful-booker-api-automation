@@ -177,7 +177,7 @@ test.describe('RB-API-017 International guest names', () => {
     });
 
     await test.step('PATCH firstname "  Leo  " keeps the spaces (PATCH does not trim)', async () => {
-      const expected = { ...makeBooking('Leo'), firstname: '  Leo  ' };
+      const expected = { ...(await bookings.read(ids.leo)), firstname: '  Leo  ' };
       const res = await api.bookings.partialUpdate(ids.leo, { firstname: '  Leo  ' }, authService.basicAuth());
       verify(res).hasStatus(HTTP.OK).isJson().bodyEquals(expected);
       await bookings.expectBooking(ids.leo, expected);
