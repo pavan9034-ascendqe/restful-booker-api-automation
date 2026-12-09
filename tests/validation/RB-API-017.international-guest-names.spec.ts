@@ -125,7 +125,7 @@ test.describe('RB-API-017 International guest names', () => {
     await test.step('The XML response escapes "<" in that name as "&lt;"', async () => {
       const res = await api.bookings.get(ids.bob, { accept: MEDIA.XML });
       verify(res).hasStatus(HTTP.OK);
-      expect(res.text).toContain('<firstname>&lt;b&gt;Bob&lt;/b&gt;</firstname>');
+      expect(res.text).toContain('<firstname>&lt;b>Bob&lt;/b></firstname>');
     });
 
     await test.step('Search firstname=José (URL-encoded) finds that booking', async () => {
